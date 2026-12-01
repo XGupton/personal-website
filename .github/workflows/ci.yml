@@ -29,3 +29,28 @@ jobs:
       - name: Dependency review
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@v4
+
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # npm ci fails if package.json and package-lock.json disagree.
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Build with no warnings
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+          if grep -qi "\[warn" build.log; then
+            echo "::error::Build produced warnings (see log above)"
+            exit 1
+          fi
