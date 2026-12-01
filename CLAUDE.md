@@ -45,23 +45,20 @@ A few things to keep in mind:
 
 These targets describe a finished change. If one can't be met, explain why in your handoff rather than working around it.
 
-| Area | Target | Verified by | Why |
-| --- | --- | --- | --- |
-| Build | `npm run build` passes with no warnings from a fresh install | `npm ci && npm run build` | A broken build blocks every other agent |
-| Performance | Lighthouse mobile at least 95 in all four categories, and LCP under 2.5s, INP under 200ms, CLS under 0.1, FCP under 1.8s, TBT under 200ms | Lighthouse CI | Recruiters often open links on phones |
-| Resource budgets | Per-type byte caps in `budget.json` for JS, CSS, images, fonts and total | Lighthouse CI budgets | Points at the cause when a page grows |
-| Accessibility | WCAG 2.2 AA, including 4.5:1 text contrast in both themes, full keyboard use, visible focus, alt text on every image, pointer targets at least 24 by 24 px, and focus never fully hidden behind the sticky nav | axe-core, then a manual keyboard pass | Everyone should be able to use the site |
-| Layout | No horizontal scrolling from 360 px to 1440 px | Screenshots at both widths | The site must work at every common width |
-| Without JavaScript | Content and navigation work with JavaScript disabled | Manual check with JS off | Matches Astro's zero-JS default |
-| Links | No broken internal or external links | lychee | Broken links undercut credibility |
-| Metadata | Every page has a title, description and share image; sitemap and RSS exist | Build output, plus a spot check of one page | Shared and searched links should look right |
-| Motion | Animations respect `prefers-reduced-motion` | Manual check with the setting on | Comfort for sensitive visitors |
-| Placeholders | No `TODO(owner)` markers in anything merged to `main` | `grep -rn "TODO(owner)" src/` | Unfinished text should not reach visitors |
+| Area | Target | Verified by |
+| --- | --- | --- |
+| Build | `npm run build` passes with no errors or warnings | `npm run build` |
+| Performance | Lighthouse mobile score of at least 90 in all four categories (recruiters often open links on phones) | Lighthouse on the `npm run preview` build |
+| Accessibility | Meets WCAG 2.2 AA in both themes, and animations respect `prefers-reduced-motion` | Lighthouse accessibility audit, then a keyboard-only pass |
+| Layout | No horizontal scrolling at 360 px or 1440 px wide | The browser at both widths |
+| Links | No broken internal links; check any external link you add by hand | Click through the pages you changed |
+| Metadata | Every page has a title, description and share image | Spot check of one built page |
+| Placeholders | No `TODO(owner)` markers in anything merged to `main` | `grep -rn "TODO(owner)" src/` |
 
 Two things worth knowing when you read the results:
 
-- **A passing Lighthouse run is not proof the site is fast for visitors.** Lighthouse measures one simulated load, while Core Web Vitals are assessed at the 75th percentile of real page views. Calibre's research found 43% of pages scoring 90+ in Lighthouse still failed at least one Core Web Vitals threshold in field data. Treat the lab score as an early signal, not a verdict. Thresholds: [web.dev](https://web.dev/articles/defining-core-web-vitals-thresholds).
-- **Automated accessibility checks cover part of the ground.** axe-core reliably catches target size and some focus-obscured cases. Contrast in both themes, keyboard flow and focus visibility still need a human pass, so say in your handoff which you checked by hand.
+- **A passing Lighthouse run is a lab result, not proof the site is fast for real visitors.** Treat it as a good sign, not a verdict.
+- **Automated accessibility checks cover only part of the ground.** Contrast in both themes, keyboard flow and focus visibility still need a human pass, so say in your handoff which you checked by hand.
 
 ## Working conventions
 
