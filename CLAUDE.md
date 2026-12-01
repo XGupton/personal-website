@@ -15,7 +15,8 @@ The personal website of Xander Gupton, built with Astro as a static site with Ma
 | Framework | Astro, static output |
 | Content | Markdown with validated frontmatter |
 | Domain | xandergupton.com (Cloudflare DNS) |
-| Hosting | Free managed static host, not yet chosen |
+| Hosting | Cloudflare, deploying from `main` |
+| Theme | Light only; no dark mode |
 
 Anything not in this table is open. If your task depends on an open question, raise it rather than settling it yourself.
 
@@ -37,7 +38,7 @@ Know what you can and cannot do. Before relying on a tool, command or source, ch
 
 A few things to keep in mind:
 
-- **Content comes from the owner.** Biography details, project outcomes, dates, citations, links and images should come from material you were given. Where something is missing, leave a marked placeholder (`TODO(owner): …`) and mention it.
+- **Content comes from the owner.** Biography details, project outcomes, dates, citations, links and images should come from material you were given. Where something is missing, leave a marked placeholder (`TODO(owner): …`) and mention it. CI fails any pull request that contains a placeholder. That failure is expected and intended: it keeps unfinished text off `main` until the owner supplies the content. Don't work around the check; list the placeholders in your PR description instead.
 - **Privacy matters.** Contact on the site is limited to email, LinkedIn and GitHub. Phone numbers and addresses stay off the site, even when a source file such as the resume contains them.
 - **Stay close to your scope.** If good work needs changes outside the files your task covers, explain why and check first. Overlapping edits between agents are the most common source of conflict.
 
@@ -45,20 +46,22 @@ A few things to keep in mind:
 
 These targets describe a finished change. If one can't be met, explain why in your handoff rather than working around it.
 
-| Area | Target | Verified by |
+Each check has an owner. **Agent** checks are yours to run before handing work back. **CI** checks run automatically on every pull request; read their results and fix what fails. **Owner** checks need a real browser, which agents don't have, so the owner runs them during review.
+
+| Area | Target | Checked by |
 | --- | --- | --- |
-| Build | `npm run build` passes with no errors or warnings | `npm run build` |
-| Performance | Lighthouse mobile score of at least 90 in all four categories (recruiters often open links on phones) | Lighthouse on the `npm run preview` build |
-| Accessibility | Meets WCAG 2.2 AA in both themes, and animations respect `prefers-reduced-motion` | Lighthouse accessibility audit, then a keyboard-only pass |
-| Layout | No horizontal scrolling at 360 px or 1440 px wide | The browser at both widths |
-| Links | No broken internal links; check any external link you add by hand | Click through the pages you changed |
-| Metadata | Every page has a title, description and share image | Spot check of one built page |
-| Placeholders | No `TODO(owner)` markers in anything merged to `main` | `grep -rn "TODO(owner)" src/` |
+| Build | `npm run build` passes with no errors or warnings | Agent and CI: `npm run build` |
+| Performance | Lighthouse mobile score of at least 90 in all four categories (recruiters often open links on phones) | CI: Lighthouse on the built site |
+| Accessibility | Meets WCAG 2.2 AA, and animations respect `prefers-reduced-motion` | CI: Lighthouse accessibility audit. Owner: keyboard-only pass |
+| Layout | No horizontal scrolling at 360 px or 1440 px wide | Owner: browser at both widths |
+| Links | No broken internal links, and every external link you add resolves | CI: link check on the built site. Agent: confirm each external link you add |
+| Metadata | Every page has a title, description and share image | Agent: inspect one built page in `dist/` |
+| Placeholders | No `TODO(owner)` markers in anything merged to `main` | CI: `grep -rn "TODO(owner)" src/ public/` |
 
 Two things worth knowing when you read the results:
 
 - **A passing Lighthouse run is a lab result, not proof the site is fast for real visitors.** Treat it as a good sign, not a verdict.
-- **Automated accessibility checks cover only part of the ground.** Contrast in both themes, keyboard flow and focus visibility still need a human pass, so say in your handoff which you checked by hand.
+- **Automated accessibility checks cover only part of the ground.** Contrast, keyboard flow and focus visibility still need a human pass. In your handoff, point the owner to anything in your change that affects them.
 
 ## Working conventions
 
@@ -69,7 +72,7 @@ Two things worth knowing when you read the results:
 **Pull requests.** One per task. The description covers:
 - What changed and why
 - How it was verified (commands run and their results)
-- Open questions and `TODO(owner)` placeholders
+- Open questions and `TODO(owner)` placeholders (a PR with placeholders fails CI by design)
 - Anything you noticed outside your scope that may need attention
 
 **Changelog.** User-visible changes get a line under "Unreleased" in `CHANGELOG.md`.
