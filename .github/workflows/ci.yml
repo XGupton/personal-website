@@ -20,12 +20,6 @@ jobs:
             ! grep -rn "TODO(owner)" src public 2>/dev/null
           fi
 
-      - name: Check links in repository documentation
-        uses: lycheeverse/lychee-action@v2
-        with:
-          args: "--verbose CLAUDE.md CHANGELOG.md"
-          fail: true
-
       - name: Dependency review
         if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@v4
@@ -54,3 +48,23 @@ jobs:
             echo "::error::Build produced warnings (see log above)"
             exit 1
           fi
+
+      # Internal links only: --offline skips anything on the network.
+      # --root-dir resolves links like /about/ against dist/, and
+      # --index-files requires each linked folder to have an index.html.
+      - name: Check internal links in the built site
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --verbose --no-progress --offline
+            --root-dir ${{ github.workspace }}/dist
+            --index-files index.html
+            './dist/**/*.html'
+          fail: true
+
+      # Mobile Lighthouse against the built site; thresholds in lighthouserc.json.
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
