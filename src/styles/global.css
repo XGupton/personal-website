@@ -36,12 +36,16 @@
   --t-purple: #7e3aa8;
   --t-red: #b42318;
   --t-amber: #a16207;
+  --t-green: #2f7a3e;
+  --t-orange: #b5480e;
 
   /* Type */
   --serif: 'Newsreader', Charter, 'Iowan Old Style', Georgia, serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  /* Layout */
+  /* Layout: every page shares the frame (header, footer, wide pages);
+     reading pages such as home keep their text in the narrower measure. */
+  --frame: 960px;
   --measure: 640px;
   --gutter: clamp(20px, 5vw, 32px);
 
@@ -102,11 +106,15 @@ a:hover {
   border-radius: 2px;
 }
 
-/* Reading column */
+/* Page frame, and the narrower reading column inside it */
 .container {
-  max-width: var(--measure);
+  max-width: var(--frame);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+.container.narrow {
+  max-width: var(--measure);
 }
 
 /* Small lowercase monospace labels: section headings, metadata, tags */
@@ -119,7 +127,7 @@ a:hover {
 }
 
 /* Marks text that is still waiting for content from the owner.
-   Remove the class together with the TODO(owner) marker. */
+   Remove the class once the real content is in. */
 .placeholder {
   border-bottom: 1px dashed currentColor;
   opacity: 0.75;

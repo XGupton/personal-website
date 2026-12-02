@@ -1,0 +1,31 @@
+---
+// A small Tetris piece drawn from a Piece's 4×2 cell pattern. Decorative only.
+import type { Piece } from '../data/pieces';
+
+interface Props {
+  piece: Piece;
+  /** Side of one cell in px. */
+  cell?: number;
+}
+
+const { piece, cell = 7 } = Astro.props;
+const cells = piece.cells.split('').map((c) => c === '1');
+---
+
+<span class="tetromino" aria-hidden="true" style={`--cell: ${cell}px; --colour: ${piece.colour}`}>
+  {cells.map((filled) => <span class={filled ? 'on' : undefined}></span>)}
+</span>
+
+<style>
+  .tetromino {
+    display: inline-grid;
+    grid-template-columns: repeat(4, var(--cell));
+    grid-auto-rows: var(--cell);
+    gap: 1.5px;
+    flex-shrink: 0;
+  }
+
+  .on {
+    background: var(--colour);
+  }
+</style>

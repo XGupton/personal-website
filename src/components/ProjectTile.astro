@@ -1,0 +1,205 @@
+---
+// One project on /projects/: number and Tetris piece, title, summary, what was
+// learned, tags, and a link to the project's page. When the project has an href,
+// the whole tile is clickable, but only the title is the link, so screen readers
+// announce a short link name rather than the whole tile.
+import Tetromino from './Tetromino.astro';
+import { pieceFor } from '../data/pieces';
+import { isPlaceholder, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const piece = pieceFor(index);
+const number = String(index + 1).padStart(2, '0');
+const ph = (value: string) => (isPlaceholder(value) ? 'placeholder' : undefined);
+---
+
+<li class="tile" style={`--colour: ${piece.colour}`}>
+  <p class="meta">
+    <span class="number">{number}</span>
+    <Tetromino piece={piece} />
+    <span class="category">{project.category}</span>
+    <span>{project.year}</span>
+  </p>
+
+  <h2>
+    {project.href
+      ? <a class="stretch" href={project.href}>{project.title}</a>
+      : <span class={ph(project.title)}>{project.title}</span>}
+  </h2>
+
+  <p class="summary"><span class={ph(project.summary)}>{project.summary}</span></p>
+
+  <div class="learned">
+    <h3>LEARNED</h3>
+    <ul>
+      {project.learned.map((item) => (
+        <li><span class={ph(item)}>{item}</span></li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="foot">
+    <ul class="tags" aria-label="Tags">
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+    {project.href && <span class="go" aria-hidden="true">project page →</span>}
+  </div>
+</li>
+
+<style>
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  /* Lift only tiles that link somewhere. */
+  .tile:has(.stretch):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 rgb(20 20 18 / 0.14);
+  }
+
+  .tile:has(.stretch):hover .go {
+    text-decoration: underline;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .number {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--colour);
+  }
+
+  .category {
+    flex: 1;
+    text-transform: lowercase;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  /* Stretches the title link over the whole tile. */
+  .stretch::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+  }
+
+  .stretch:focus-visible {
+    outline: none;
+  }
+
+  .stretch:focus-visible::after {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .summary {
+    color: #4a4843;
+  }
+
+  /* Keeps lines readable when a tile runs the full width of the grid. */
+  .summary,
+  .learned {
+    max-width: 62ch;
+  }
+
+  .learned {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid #ece9e1;
+  }
+
+  h3 {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .learned ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+    font-size: 17px;
+  }
+
+  .learned li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .learned li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--colour);
+    position: relative;
+    top: -2px;
+  }
+
+  .foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+    text-transform: lowercase;
+  }
+
+  .tags li {
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+
+  .go {
+    font-size: 13px;
+    color: var(--accent);
+  }
+</style>

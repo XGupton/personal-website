@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout
+  title="Projects — Xander Gupton"
+  description="Projects by Xander Gupton in AI safety and research: what each one did and what he learned."
+  width="wide"
+>
+  <section class="intro" aria-labelledby="page-heading">
+    <h1 id="page-heading">Projects</h1>
+    {/* TODO(owner): one sentence framing the kind of work collected here. */}
+    <p class="lede"><span class="placeholder">[One sentence framing the kind of work collected here]</span></p>
+  </section>
+
+  <ul class="grid">
+    {projects.map((project, index) => <ProjectTile project={project} index={index} />)}
+  </ul>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 600px;
+    padding-bottom: 40px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 48px);
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: 20px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 0 0 64px;
+    list-style: none;
+  }
+
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* With an odd number of projects, the first tile runs full width so the
+       grid never ends on a lone half-width tile (three projects: one wide, two below). */
+    .grid > :global(:first-child:nth-last-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

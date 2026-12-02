@@ -11,3 +11,7 @@ All notable changes to this site are recorded here.
 - Site header with Tetris T-piece mark and navigation (work, writing, beyond work); site footer with contact links.
 - Self-hosted Newsreader and JetBrains Mono fonts (Latin subsets).
 - Tetris T-piece favicon, Apple touch icon and default share image.
+- Projects page (/projects/): two-column grid of project tiles with number, Tetris piece, summary, what was learned and tags.
+- Header and footer share one 960px frame on every page; the home page keeps its narrower reading column.
+- Navigation: "work" renamed to "projects" and now links to /projects/; the nav list lives in one file and marks the current page.
+- Home page: "all projects" link under selected work.
