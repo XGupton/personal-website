@@ -1,25 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contact } from '../data/contact';
+import { projects, isPlaceholder } from '../data/projects';
+import { pieceFor } from '../data/pieces';
 
 // TODO(owner): headshot. Add it as src/assets/headshot.jpg (square, at least 400px), then
 // import Image from 'astro:assets' and the photo here, and swap the placeholder div below for:
 //   <Image src={headshot} alt="Xander Gupton" width={272} height={272} loading="eager" />
 // (272px = the 136px slot at 2x for sharp screens.)
-//
-// Later: an "all projects →" link under the project list, once a projects page exists.
 
-// Each numbered project takes the next Tetris colour for its number and square.
-const pieceColours = ['var(--t-teal)', 'var(--t-purple)', 'var(--t-red)'];
-
-// TODO(owner): replace with 2–3 real projects. Once there are Markdown
-// collections for projects and writing, these arrays move there.
-// `href` is optional: an entry without one renders as plain text.
-const projects: { category: string; title: string; summary: string; tags: string[]; href?: string }[] = [
-  { category: '[category]', title: '[Project title]', summary: '[Two lines: the problem, what you did, the outcome]', tags: ['[tag]', '[tag]', '[tag]'] },
-  { category: '[category]', title: '[Project title]', summary: '[Two lines: the problem, what you did, the outcome]', tags: ['[tag]', '[tag]', '[tag]'] },
-  { category: '[category]', title: '[Project title]', summary: '[Two lines: the problem, what you did, the outcome]', tags: ['[tag]', '[tag]', '[tag]'] },
-];
+// Projects come from src/data/projects.ts, shared with /projects/. The home page
+// shows the first three; each keeps the same number and Tetris colour on both pages.
+const selected = projects.slice(0, 3);
+const ph = (value: string) => (isPlaceholder(value) ? 'placeholder' : undefined);
 
 // TODO(owner): replace with real posts (date as yyyy-mm-dd, read time in minutes).
 const posts: { date: string; title: string; minutes: string; href?: string }[] = [
@@ -51,7 +44,6 @@ const posts: { date: string; title: string; minutes: string; href?: string }[] =
       </div>
     </div>
 
-    {/* TODO(owner): one sentence on what you work on and why it matters. */}
     <p class="lede">Researching how to make AI systems safer and the policy to accomplish that</p>
 
     <p class="currently">
@@ -70,17 +62,17 @@ const posts: { date: string; title: string; minutes: string; href?: string }[] =
   <section id="work" aria-labelledby="work-heading">
     <h2 id="work-heading" class="label">selected work</h2>
     <ol class="projects">
-      {projects.map((project, i) => (
-        <li class="project" style={`--piece: ${pieceColours[i % pieceColours.length]}`}>
+      {selected.map((project, i) => (
+        <li class="project" style={`--piece: ${pieceFor(i).colour}`}>
           <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="project-body">
             <p class="category"><span class="square" aria-hidden="true"></span>{project.category}</p>
             <h3>
               {project.href
                 ? <a href={project.href}>{project.title}</a>
-                : <span class="placeholder">{project.title}</span>}
+                : <span class={ph(project.title)}>{project.title}</span>}
             </h3>
-            <p class="summary"><span class="placeholder">{project.summary}</span></p>
+            <p class="summary"><span class={ph(project.summary)}>{project.summary}</span></p>
             <ul class="tags" aria-label="Tags">
               {project.tags.map((tag) => <li>{tag}</li>)}
             </ul>
@@ -88,6 +80,7 @@ const posts: { date: string; title: string; minutes: string; href?: string }[] =
         </li>
       ))}
     </ol>
+    <a class="more" href="/projects/">all projects <span aria-hidden="true">→</span></a>
   </section>
 
   <section id="writing" aria-labelledby="writing-heading">
@@ -326,6 +319,14 @@ const posts: { date: string; title: string; minutes: string; href?: string }[] =
     padding: 2px 8px;
     border: 1px solid var(--rule);
     border-radius: 4px;
+  }
+
+  .more {
+    display: inline-block;
+    padding-block: 12px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
   }
 
   /* Writing */

@@ -8,9 +8,12 @@ interface Props {
   description: string;
   /** Share image path under public/. Defaults to the site-wide card. */
   image?: string;
+  /** 'narrow' keeps the main content in the reading column (home, articles);
+      'wide' uses the full frame the header and footer share (grids). */
+  width?: 'narrow' | 'wide';
 }
 
-const { title, description, image = '/og-default.png' } = Astro.props;
+const { title, description, image = '/og-default.png', width = 'narrow' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 ---
@@ -47,7 +50,7 @@ const imageUrl = new URL(image, Astro.site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" class="container">
+    <main id="main" class:list={['container', { narrow: width === 'narrow' }]}>
       <slot />
     </main>
     <SiteFooter />
