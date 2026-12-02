@@ -1,0 +1,53 @@
+---
+// Résumé and contact as block buttons. Links come from src/data/contact.ts.
+import { contact } from '../data/contact';
+
+interface Props {
+  /** Leave out the résumé button, e.g. where it would repeat a nearby link. */
+  resume?: boolean;
+}
+
+const { resume = true } = Astro.props;
+---
+
+<ul class="contact-links" aria-label="Résumé and contact">
+  {resume && <li><a class="block primary" href={contact.resume}>resume (pdf) <span aria-hidden="true">↓</span></a></li>}
+  <li><a class="block" href={contact.email}>email</a></li>
+  <li><a class="block" href={contact.linkedin}>linkedin <span aria-hidden="true">↗</span></a></li>
+  <li><a class="block" href={contact.github}>github <span aria-hidden="true">↗</span></a></li>
+</ul>
+
+<style>
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .block {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: 4px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .block.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 500;
+  }
+
+  .block:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 rgb(20 20 18 / 0.22);
+  }
+</style>

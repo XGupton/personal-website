@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Tetromino from '../components/Tetromino.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { pieceFor } from '../data/pieces';
+
+// Interests outside work, each marked with the next Tetris piece.
+// TODO(owner): check the list (Tetris and climbing are guesses, taken from the personal marks
+// you suggested for the site) and write two or three sentences for each. Add or remove
+// entries freely: the page lays out however many there are.
+const interests: { name: string; text: string }[] = [
+  { name: 'Climbing', text: '[What you climb, how long you have been at it, and what keeps you coming back]' },
+  { name: 'Tetris', text: '[How you play, a mode or record you are proud of, and why it stuck]' },
+  { name: '[Interest]', text: '[Two or three sentences about it]' },
+];
+
+// TODO(owner): three short values or beliefs, a line each.
+const values = ['[A value or belief you hold]', '[A value or belief you hold]', '[A value or belief you hold]'];
+
+const ph = (value: string) => (value.startsWith('[') ? 'placeholder' : undefined);
+---
+
+<BaseLayout
+  title="About — Xander Gupton"
+  description="About Xander Gupton: his work toward AI safety research and policy, and what he does outside work."
+>
+  <section class="intro" aria-labelledby="page-heading">
+    <h1 id="page-heading">About</h1>
+
+    {/* TODO(owner): a photo of you outside work (landscape), as src/assets/about.jpg. */}
+    <div class="photo-slot">[photo: you outside work, e.g. climbing]</div>
+
+    <div class="bio">
+      <p class="lede">
+        I'm Xander Gupton. I'm working toward a career in AI safety: making AI systems safer, and
+        shaping the policy that has to come with them.
+      </p>
+      <p>
+        Right now I'm working through the online coursework from ARENA, the Alignment Research
+        Engineer Accelerator, to build the engineering skills behind alignment research.
+        {/* TODO(owner): your background. */}
+        <span class="placeholder">[A sentence or two on your background: what you studied or did before, and what drew you to AI safety]</span>
+      </p>
+      <p>
+        I also write about where AI meets the physical world, like the
+        <a href="/writing/water-whales/">water that AI data centers consume</a>.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="interests-heading">
+    <h2 id="interests-heading" class="label">outside work</h2>
+    <ul class="interests">
+      {interests.map((interest, i) => (
+        <li class="interest">
+          <Tetromino piece={pieceFor(i)} />
+          <div>
+            <h3><span class={ph(interest.name)}>{interest.name}</span></h3>
+            <p><span class={ph(interest.text)}>{interest.text}</span></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="values-heading">
+    <h2 id="values-heading" class="label">what I value</h2>
+    <ul class="values">
+      {values.map((value, i) => (
+        <li style={`--colour: ${pieceFor(i + interests.length).colour}`}>
+          <span class={ph(value)}>{value}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="hello" aria-labelledby="hello-heading">
+    <h2 id="hello-heading" class="label">say hello</h2>
+    <p>The best way to reach me is by email. I'm also on LinkedIn and GitHub.</p>
+    <ContactLinks />
+  </section>
+</BaseLayout>
+
+<style>
+  section {
+    padding-bottom: 56px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 48px);
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  .photo-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 2;
+    padding: 16px;
+    border: 1px dashed var(--muted);
+    border-radius: 6px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .bio {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    line-height: 1.7;
+  }
+
+  .lede {
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+  .bio a {
+    color: var(--accent);
+  }
+
+  h2.label {
+    margin-bottom: 8px;
+  }
+
+  .interests,
+  .values {
+    padding: 0;
+    list-style: none;
+  }
+
+  .interest {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 0 12px;
+    padding-block: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .interest :global(.tetromino) {
+    margin-top: 9px;
+  }
+
+  h3 {
+    margin-bottom: 4px;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .interest p {
+    color: #4a4843;
+  }
+
+  .values {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .values li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .values li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    background: var(--colour);
+    position: relative;
+    top: -2px;
+  }
+
+  .hello {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+</style>
