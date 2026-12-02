@@ -6,6 +6,6 @@
 // header marks it as the current page on that path and any page beneath it.
 export const navLinks: { href: string; label: string }[] = [
   { href: '/projects/', label: 'projects' },
-  { href: '/#writing', label: 'writing' },
+  { href: '/writing/', label: 'writing' },
   { href: '/beyond-work/', label: 'beyond work' },
 ];

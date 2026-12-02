@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts, formatDate, yearOf } from '../data/posts';
+import { pieceFor } from '../data/pieces';
+
+// Articles come from src/content/writing/, newest first; grouped by year for the headings.
+const posts = await getPosts();
+const years: { year: string; posts: typeof posts }[] = [];
+for (const post of posts) {
+  const year = yearOf(post.date);
+  const group = years.at(-1);
+  if (group && group.year === year) group.posts.push(post);
+  else years.push({ year, posts: [post] });
+}
+---
+
+<BaseLayout
+  title="Writing — Xander Gupton"
+  description="Writing by Xander Gupton on AI safety and research: essays, notes and summaries, newest first."
+>
+  <section class="intro" aria-labelledby="page-heading">
+    <h1 id="page-heading">Writing</h1>
+    {/* TODO(owner): one sentence on what you write about. */}
+    <p class="lede"><span class="placeholder">[One sentence on what you write about]</span></p>
+  </section>
+
+  {years.map(({ year, posts: yearPosts }, yi) => (
+    <section class="year" aria-labelledby={`year-${yi}`}>
+      <h2 id={`year-${yi}`} class="year-heading">
+        <span class="square" aria-hidden="true" style={`background: ${pieceFor(yi).colour}`}></span>
+        {year}
+      </h2>
+      {yearPosts.map((post) => (
+        <article class="entry">
+          <p class="meta">
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.minutes} min read</span>
+          </p>
+          <h3><a href={post.href}>{post.title}</a></h3>
+          <p class="summary">{post.summary}</p>
+          <a class="read-more" href={post.href}>
+            read more<span class="visually-hidden">: {post.title}</span> <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 48px;
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 48px);
+    line-height: 1.1;
+    font-weight: 500;
+  }
+
+  .lede {
+    font-size: 20px;
+  }
+
+  .year {
+    padding-bottom: 48px;
+  }
+
+  .year-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .square {
+    width: 8px;
+    height: 8px;
+  }
+
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 28px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  h3 {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .summary {
+    color: #4a4843;
+  }
+
+  .read-more {
+    align-self: flex-start;
+    padding-block: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+</style>

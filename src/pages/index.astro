@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { contact } from '../data/contact';
 import { projects, isPlaceholder } from '../data/projects';
 import { pieceFor } from '../data/pieces';
+import { getPosts } from '../data/posts';
 
 // TODO(owner): headshot. Add it as src/assets/headshot.jpg (square, at least 400px), then
 // import Image from 'astro:assets' and the photo here, and swap the placeholder div below for:
@@ -14,12 +15,8 @@ import { pieceFor } from '../data/pieces';
 const selected = projects.slice(0, 3);
 const ph = (value: string) => (isPlaceholder(value) ? 'placeholder' : undefined);
 
-// TODO(owner): replace with real posts (date as yyyy-mm-dd, read time in minutes).
-const posts: { date: string; title: string; minutes: string; href?: string }[] = [
-  { date: '[yyyy-mm-dd]', title: '[Post title]', minutes: '[n]' },
-  { date: '[yyyy-mm-dd]', title: '[Post title]', minutes: '[n]' },
-  { date: '[yyyy-mm-dd]', title: '[Post title]', minutes: '[n]' },
-];
+// Writing comes from src/content/writing/ (via src/data/posts.ts): the latest three here.
+const latest = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout
@@ -86,24 +83,17 @@ const posts: { date: string; title: string; minutes: string; href?: string }[] =
   <section id="writing" aria-labelledby="writing-heading">
     <h2 id="writing-heading" class="label">writing</h2>
     <ul class="posts">
-      {posts.map((post) => (
+      {latest.map((post) => (
         <li>
-          {post.href ? (
-            <a class="post" href={post.href}>
-              <span class="post-date">{post.date}</span>
-              <span class="post-title">{post.title}</span>
-              <span class="post-time">{post.minutes} min read</span>
-            </a>
-          ) : (
-            <div class="post">
-              <span class="post-date">{post.date}</span>
-              <span class="post-title"><span class="placeholder">{post.title}</span></span>
-              <span class="post-time">{post.minutes} min read</span>
-            </div>
-          )}
+          <a class="post" href={post.href}>
+            <time class="post-date" datetime={post.date}>{post.date}</time>
+            <span class="post-title">{post.title}</span>
+            <span class="post-time">{post.minutes} min read</span>
+          </a>
         </li>
       ))}
     </ul>
+    <a class="more" href="/writing/">all writing <span aria-hidden="true">→</span></a>
   </section>
 </BaseLayout>
 

@@ -15,3 +15,8 @@ All notable changes to this site are recorded here.
 - Header and footer share one 960px frame on every page; the home page keeps its narrower reading column.
 - Navigation: "work" renamed to "projects" and now links to /projects/; the nav list lives in one file and marks the current page.
 - Home page: "all projects" link under selected work.
+- Writing page (/writing/): newsfeed of articles grouped by year, each with date, read time, linked title, summary and a "read more" link.
+- Navigation: "writing" now links to /writing/; home page has an "all writing" link, and its writing list shares the same data.
+- Writing collection: articles are Markdown files in src/content/writing/ with checked frontmatter (title, summary, date, draft); read time is worked out from length.
+- First article migrated: "Water Whales: AI Data Centers and Water Usage" (/writing/water-whales/), with a Works Cited list and marked spaces for its three images.
+- Article page template: date, read time, title, byline, body text styles, T-piece end mark and a link back to all writing.
