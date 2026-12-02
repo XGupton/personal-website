@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contact } from '../data/contact';
-import { projects, isPlaceholder } from '../data/projects';
+import { getProjects, isPlaceholder } from '../data/projects';
 import { pieceFor } from '../data/pieces';
 import { getPosts } from '../data/posts';
 
@@ -10,9 +10,9 @@ import { getPosts } from '../data/posts';
 //   <Image src={headshot} alt="Xander Gupton" width={272} height={272} loading="eager" />
 // (272px = the 136px slot at 2x for sharp screens.)
 
-// Projects come from src/data/projects.ts, shared with /projects/. The home page
+// Projects come from src/content/projects/ (via src/data/projects.ts), shared with /projects/. The home page
 // shows the first three; each keeps the same number and Tetris colour on both pages.
-const selected = projects.slice(0, 3);
+const selected = (await getProjects()).slice(0, 3);
 const ph = (value: string) => (isPlaceholder(value) ? 'placeholder' : undefined);
 
 // Writing comes from src/content/writing/ (via src/data/posts.ts): the latest three here.

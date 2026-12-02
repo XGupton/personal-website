@@ -1,0 +1,200 @@
+---
+// One project from src/content/projects/, at /projects/<file name>/.
+// Top to bottom: number and piece, title, summary, a line of facts, one demo clip,
+// then the Markdown body: the project in brief, my contributions, key takeaways.
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tetromino from '../../components/Tetromino.astro';
+import { getProjectEntries } from '../../data/projects';
+import { pieceFor } from '../../data/pieces';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const entries = await getProjectEntries();
+  return entries.map((entry, index) => ({ params: { slug: entry.id }, props: { entry, index } }));
+}
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+// Same number and Tetris piece as the project's tile on /projects/ and the home page.
+const piece = pieceFor(index);
+const number = String(index + 1).padStart(2, '0');
+
+const facts = [
+  { label: 'role', value: data.role },
+  { label: 'team', value: data.team },
+  { label: 'context', value: data.context },
+  { label: 'stack', value: data.stack.length ? data.stack.join(', ') : undefined },
+].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+
+const media = data.media;
+const isVideo = media ? /\.(mp4|webm)$/i.test(media.src) : false;
+---
+
+<BaseLayout title={`${data.title} — Xander Gupton`} description={data.summary}>
+  <article class="project" style={`--colour: ${piece.colour}`}>
+    <a class="back" href="/projects/"><span aria-hidden="true">←</span> projects</a>
+
+    <header class="project-header">
+      <p class="meta">
+        <span class="number">{number}</span>
+        <Tetromino piece={piece} />
+        <span>{data.category}</span>
+        <span aria-hidden="true">·</span>
+        <span>{data.year}</span>
+      </p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      {facts.length > 0 && (
+        <ul class="facts" aria-label="Project details">
+          {facts.map((fact) => (
+            <li><span class="fact-label">{fact.label}</span> {fact.value}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+
+    <div class="prose">
+      <figure class="wide demo">
+        {media && isVideo && (
+          <video src={media.src} poster={media.poster} controls muted loop playsinline preload="metadata" aria-label={media.caption}></video>
+        )}
+        {media && !isVideo && <img src={media.src} alt={media.caption} loading="eager" />}
+        {!media && <div class="image-slot">demo clip goes here</div>}
+        {media && <figcaption>{media.caption}</figcaption>}
+      </figure>
+
+      <Content />
+      <p class="end-mark"><Tetromino piece={piece} cell={6} /></p>
+    </div>
+
+    <footer class="project-footer">
+      <a href="/projects/"><span aria-hidden="true">←</span> all projects</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    padding-bottom: 64px;
+  }
+
+  .back {
+    display: inline-block;
+    padding-block: 8px;
+    margin-bottom: 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .project-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: lowercase;
+  }
+
+  .number {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--colour);
+  }
+
+  h1 {
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .lede {
+    font-size: 21px;
+    line-height: 1.45;
+    color: #4a4843;
+  }
+
+  /* Facts: one wrapping line of small label–value pairs. */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+
+  .fact-label {
+    margin-right: 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .demo {
+    margin-top: 24px;
+  }
+
+  .demo img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Section headings in the write-up get the project's colour as a small square. */
+  .prose :global(h2) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .prose :global(h2)::before {
+    content: '';
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--colour);
+  }
+
+  .end-mark {
+    display: flex;
+    margin-top: 0.5em;
+  }
+
+  .project-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+
+  .project-footer a {
+    display: inline-block;
+    padding-block: 8px;
+    color: var(--accent);
+  }
+</style>
