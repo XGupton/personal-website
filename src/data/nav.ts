@@ -7,5 +7,5 @@
 export const navLinks: { href: string; label: string }[] = [
   { href: '/projects/', label: 'projects' },
   { href: '/writing/', label: 'writing' },
-  { href: '/beyond-work/', label: 'beyond work' },
+  { href: '/about/', label: 'about' },
 ];
