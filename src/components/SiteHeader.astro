@@ -1,0 +1,93 @@
+---
+// Site name with the Tetris T-piece mark, and the main navigation.
+// The piece turns another quarter each time a header link is hovered or reached by
+// keyboard, like rotating a Tetris piece. Under reduced motion it still turns, instantly.
+const links = [
+  { href: '/#work', label: 'work' },
+  { href: '/#writing', label: 'writing' },
+  { href: '/beyond-work/', label: 'beyond work' },
+];
+---
+
+<header class="site-header container">
+  <a class="home" href="/">
+    <svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="0" y="4" width="7" height="7"></rect>
+      <rect x="8.5" y="4" width="7" height="7"></rect>
+      <rect x="17" y="4" width="7" height="7"></rect>
+      <rect x="8.5" y="12.5" width="7" height="7"></rect>
+    </svg>
+    Xander Gupton
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {links.map(({ href, label }) => (
+        <li><a href={href}>{label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const mark = document.querySelector<SVGSVGElement>('.site-header .mark');
+  if (mark) {
+    let quarterTurns = 0;
+    const turn = () => {
+      quarterTurns += 1;
+      mark.style.transform = `rotate(${quarterTurns * 90}deg)`;
+    };
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.site-header a')) {
+      link.addEventListener('pointerenter', turn);
+      // Keyboard focus only: a mouse click also focuses the link and would turn it twice.
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) turn();
+      });
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+
+  .home {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mark {
+    fill: var(--accent);
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 12px 0;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+</style>
