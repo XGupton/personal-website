@@ -4,10 +4,8 @@ summary: 'A full-stack web app for planning trips on a world map: add stops, see
 category: 'full stack'
 year: 'Fall 2024'
 learned:
-  # TODO(owner): your one to three biggest takeaways, a line each. They show on the
-  # project's tile on /projects/ and the home page.
-  - '[Your biggest takeaway, in a line]'
-  - '[A second takeaway]'
+  - 'Real-world workflow for a shared Github Repo, including story-boarding, Issue -> PR -> Review -> Merge sequential development, and avoiding common mistakes such as merge conflicts and smelly code.'
+  - 'Creating comphrensive testing frameworks with test-first mindset to development'
 tags: ['react', 'java', 'rest api', 'algorithms', 'testing']
 role: 'Software Engineer'
 team: 'Five students'
