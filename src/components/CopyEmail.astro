@@ -1,0 +1,98 @@
+---
+// A button that copies the email address instead of opening a mail app (mailto: links
+// fail for people without a mail app set up). On click it copies the address and says
+// "Copied!" for a moment; where the browser blocks copying, it shows the address itself
+// so it can be selected by hand. Hovering shows the address too.
+import { contact } from '../data/contact';
+
+interface Props {
+  /** Button text, e.g. 'Email' or 'email'. */
+  label?: string;
+  /** 'block' matches the résumé and contact buttons; 'link' matches plain text links (footer). */
+  variant?: 'block' | 'link';
+}
+
+const { label = 'Email', variant = 'block' } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['copy-email', variant]}
+  data-email={contact.email}
+  data-label={label}
+  title={`Copy ${contact.email}`}
+>
+  <span class="copy-label">{label}</span><span class="visually-hidden"> (copy address)</span>
+</button>
+
+<script>
+  // Runs once per page however many buttons there are.
+  const status = document.createElement('span');
+  status.className = 'visually-hidden';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-email')) {
+    const label = button.querySelector<HTMLSpanElement>('.copy-label');
+    const email = button.dataset.email ?? '';
+    let timer: number | undefined;
+
+    button.addEventListener('click', async () => {
+      if (!label) return;
+      window.clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(email);
+        label.textContent = 'Copied!';
+        status.textContent = `Email address ${email} copied`;
+        timer = window.setTimeout(() => {
+          label.textContent = button.dataset.label ?? 'Email';
+          status.textContent = '';
+        }, 2000);
+      } catch {
+        // Copying is blocked (older browser or permissions): show the address instead.
+        label.textContent = email;
+        status.textContent = `Email address: ${email}`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .copy-email {
+    margin: 0;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .block {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 18px;
+    border-radius: 4px;
+    background: var(--tint);
+    font-family: var(--mono);
+    font-size: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .block:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 rgb(20 20 18 / 0.22);
+  }
+
+  .link {
+    display: inline-block;
+    padding: 4px 0;
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+</style>

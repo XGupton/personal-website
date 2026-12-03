@@ -1,6 +1,7 @@
 ---
 // Résumé and contact as block buttons. Links come from src/data/contact.ts.
 import { contact } from '../data/contact';
+import CopyEmail from './CopyEmail.astro';
 
 interface Props {
   /** Leave out the résumé button, e.g. where it would repeat a nearby link. */
@@ -12,7 +13,7 @@ const { resume = true } = Astro.props;
 
 <ul class="contact-links" aria-label="Résumé and contact">
   {resume && <li><a class="block primary" href={contact.resume}>resume (pdf) <span aria-hidden="true">↓</span></a></li>}
-  <li><a class="block" href={contact.email}>email</a></li>
+  <li><CopyEmail label="email" /></li>
   <li><a class="block" href={contact.linkedin}>linkedin <span aria-hidden="true">↗</span></a></li>
   <li><a class="block" href={contact.github}>github <span aria-hidden="true">↗</span></a></li>
 </ul>

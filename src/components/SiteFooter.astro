@@ -1,5 +1,6 @@
 ---
 import { contact } from '../data/contact';
+import CopyEmail from './CopyEmail.astro';
 
 const year = new Date().getFullYear();
 ---
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer container">
   <p class="copyright">© {year} Xander Gupton</p>
   <ul aria-label="Contact">
-    <li><a href={contact.email}>email</a></li>
+    <li><CopyEmail label="email" variant="link" /></li>
     <li><a href={contact.linkedin}>linkedin</a></li>
     <li><a href={contact.github}>github</a></li>
   </ul>
