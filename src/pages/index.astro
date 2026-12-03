@@ -4,11 +4,8 @@ import { contact } from '../data/contact';
 import { getProjects, isPlaceholder } from '../data/projects';
 import { pieceFor } from '../data/pieces';
 import { getPosts } from '../data/posts';
-
-// TODO(owner): headshot. Add it as src/assets/headshot.jpg (square, at least 400px), then
-// import Image from 'astro:assets' and the photo here, and swap the placeholder div below for:
-//   <Image src={headshot} alt="Xander Gupton" width={272} height={272} loading="eager" />
-// (272px = the 136px slot at 2x for sharp screens.)
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
 
 // Projects come from src/content/projects/ (via src/data/projects.ts), shared with /projects/. The home page
 // shows the first three; each keeps the same number and Tetris colour on both pages.
@@ -26,8 +23,8 @@ const latest = (await getPosts()).slice(0, 3);
   <section class="intro" aria-label="Introduction">
     <div class="identity">
       <div class="headshot">
-        {/* TODO(owner): headshot. See the note at the top of this file. */}
-        <div class="headshot-placeholder" aria-hidden="true">[headshot]</div>
+        {/* Astro resizes the original in src/assets to 272px (the 136px slot at 2x) and converts it to WebP. */}
+        <Image src={headshot} alt="Xander Gupton" width={272} height={272} loading="eager" />
         <svg class="l-piece" width="20" height="30" viewBox="0 0 20 30" aria-hidden="true">
           <rect x="0" y="0" width="9" height="9"></rect>
           <rect x="0" y="10.5" width="9" height="9"></rect>
@@ -36,12 +33,12 @@ const latest = (await getPosts()).slice(0, 3);
         </svg>
       </div>
       <div class="name">
-        <p class="label role">ai safety · research</p>
+        <p class="label role">AI Safety · Research</p>
         <h1>Xander Gupton</h1>
       </div>
     </div>
 
-    <p class="lede">Researching how to make AI systems safer and the policy to accomplish that</p>
+    <p class="lede">Interested in researching how to make AI systems safer and formulating policy necessary to accomplish that</p>
 
     <p class="currently">
       <span class="currently-label">CURRENTLY</span>
@@ -49,15 +46,15 @@ const latest = (await getPosts()).slice(0, 3);
     </p>
 
     <ul class="actions" aria-label="Résumé and contact">
-      <li><a class="block primary" href={contact.resume}>resume (pdf) <span aria-hidden="true">↓</span></a></li>
-      <li><a class="block" href={contact.email}>email</a></li>
-      <li><a class="block" href={contact.linkedin}>linkedin <span aria-hidden="true">↗</span></a></li>
-      <li><a class="block" href={contact.github}>github <span aria-hidden="true">↗</span></a></li>
+      <li><a class="block primary" href={contact.resume}>Resume (PDF) <span aria-hidden="true">↓</span></a></li>
+      <li><a class="block" href={contact.email}>Email</a></li>
+      <li><a class="block" href={contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a class="block" href={contact.github}>Github <span aria-hidden="true">↗</span></a></li>
     </ul>
   </section>
 
   <section id="work" aria-labelledby="work-heading">
-    <h2 id="work-heading" class="label">selected work</h2>
+    <h2 id="work-heading" class="label">Selected Work</h2>
     <ol class="projects">
       {selected.map((project, i) => (
         <li class="project" style={`--piece: ${pieceFor(i).colour}`}>
@@ -123,23 +120,11 @@ const latest = (await getPosts()).slice(0, 3);
     aspect-ratio: 1;
   }
 
-  .headshot :global(img),
-  .headshot-placeholder {
+  .headshot :global(img) {
     width: 100%;
     height: 100%;
     border-radius: 6px;
     object-fit: cover;
-  }
-
-  .headshot-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--tint);
-    border: 1px dashed var(--muted);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
   }
 
   .l-piece {
@@ -164,7 +149,7 @@ const latest = (await getPosts()).slice(0, 3);
     letter-spacing: -0.01em;
   }
 
-  .role {
+  .role { 
     font-weight: 400;
   }
 
