@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contact } from '../data/contact';
+import CopyEmail from '../components/CopyEmail.astro';
 import { getProjects, isPlaceholder } from '../data/projects';
 import { pieceFor } from '../data/pieces';
 import { getPosts } from '../data/posts';
@@ -47,7 +48,7 @@ const latest = (await getPosts()).slice(0, 3);
 
     <ul class="actions" aria-label="Résumé and contact">
       <li><a class="block primary" href={contact.resume}>Resume (PDF) <span aria-hidden="true">↓</span></a></li>
-      <li><a class="block" href={contact.email}>Email</a></li>
+      <li><CopyEmail label="Email" /></li>
       <li><a class="block" href={contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
       <li><a class="block" href={contact.github}>Github <span aria-hidden="true">↗</span></a></li>
     </ul>

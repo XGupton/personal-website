@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Tetromino from '../components/Tetromino.astro';
 import ContactLinks from '../components/ContactLinks.astro';
 import { pieceFor } from '../data/pieces';
+import { Image } from 'astro:assets';
+import aboutPhoto from '../assets/about.jpg';
 
 
 const interests: { name: string; text: string }[] = [
@@ -23,8 +25,15 @@ const ph = (value: string) => (value.startsWith('[') ? 'placeholder' : undefined
   <section class="intro" aria-labelledby="page-heading">
     <h1 id="page-heading">About</h1>
 
-    {/* TODO(owner): a photo of you outside work (landscape), as src/assets/about.jpg. */}
-    <div class="photo-slot">[photo: you outside work, e.g. climbing]</div>
+    {/* Astro serves this at the column's width (and 2x for sharp screens) as WebP. */}
+    <Image
+      class="photo"
+      src={aboutPhoto}
+      alt="Xander standing with arms outstretched on a red sandstone ledge, high above a green canyon valley between tall cliffs"
+      widths={[576, 1152]}
+      sizes="(max-width: 640px) calc(100vw - 40px), 576px"
+      loading="eager"
+    />
 
     <div class="bio">
       <p>
@@ -85,19 +94,11 @@ const ph = (value: string) => (value.startsWith('[') ? 'placeholder' : undefined
     font-weight: 500;
   }
 
-  .photo-slot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 3 / 2;
-    padding: 16px;
-    border: 1px dashed var(--muted);
+  /* :global because the class lands on the <img> that Astro's Image component renders. */
+  .intro :global(.photo) {
+    width: 100%;
+    height: auto;
     border-radius: 6px;
-    background: var(--tint);
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-    text-align: center;
   }
 
   .bio {
