@@ -117,13 +117,12 @@ a:hover {
   max-width: var(--measure);
 }
 
-/* Small lowercase monospace labels: section headings, metadata, tags */
+/* Small monospace labels: section headings, metadata, tags */
 .label {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
   color: var(--muted);
-  text-transform: lowercase;
 }
 
 /* Marks text that is still waiting for content from the owner.
