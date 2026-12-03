@@ -6,14 +6,14 @@ date: 2025-05-02
 
 28 years ago, the five-time world chess champion, Garry Kasparov, stood up in defeat as he lost a 9-day long series 2.5-3.5 in one of the most monumental chess matches ever played. Though, his opponent was not human, it was a 1.4-ton supercomputer named Deep Blue. Developed by engineers at IBM, the computer used brute-force search algorithms to calculate over 200 million chess moves per second. It was one of the first times that Artificial Intelligence's (AI's) potential was shown to the world at large, where a machine could overcome one of the smartest minds in chess.
 
-<!-- TODO(owner): image. Old file: /images/Garry-Kasparov-Deep-Blue-IBM-computer.jpg (source: Britannica, https://www.britannica.com/topic/Deep-Blue).
+<!-- image. Old file: /images/Garry-Kasparov-Deep-Blue-IBM-computer.jpg (source: Britannica, https://www.britannica.com/topic/Deep-Blue).
      Put it at src/assets/writing/garry-kasparov-deep-blue.jpg and replace this figure with:
      ![Garry Kasparov playing chess against IBM's Deep Blue](../../assets/writing/garry-kasparov-deep-blue.jpg)
      *Garry Kasparov playing a chess match against Deep Blue* -->
-<figure class="image-placeholder">
+<!-- <figure class="image-placeholder">
   <div class="image-slot">image: garry kasparov playing a chess match against deep blue</div>
   <figcaption>Garry Kasparov playing a chess match against Deep Blue</figcaption>
-</figure>
+</figure> -->
 
 Since then, AI has become a focal point in society, constantly dominating news headlines and creating restlessness among those who fear its applications. One of the most common headlines in recent years is its vast environmental impact. From massive energy costs to heavy natural resource requirements, many people have begun calling into question the payoff these overbearing systems have begun to have on our planet. Many of the multi-national corporations that control some of the largest networks in the world, such as Google or Microsoft, have come under intense pressure from environmentalists to create more sustainable systems, or at the very least offset the considerable emissions created from their infrastructure.
 
@@ -21,14 +21,14 @@ However, even with the mounting pressure for these companies to address their em
 
 Beginning with the more energy and water intensive avenue would be scope-2, where water is used off-site to generate electricity to run the data center. There are two main methods water usage is measured, water consumption and water withdrawal. Water consumption refers to water that is lost after being used in a system, generally through evaporation. Water withdrawal is water taken from local sources, circulated through a data center, and then returned later on. Both are often equally important when investigating the water usage of an energy generator, as water consumption leads to gradual loss of water while water withdrawal can temporarily strain a given region. The actual statistics vary widely on the location and availability of different types of energy generation in a given region. The average water usage for electricity generation for 2015 was 2.18 liters per kilowatt hour (L/kWh), while the average for thermoelectric systems was 1.25 L/kWh and 16.8 L/kWh for hydropower (Lee et al., 669). This shows the massive difference in water consumption based on the type of power generation available in a given region. Moving to more energy and water sustainable methods of generation such as wind and solar is quite desirable. Estimates from the International Renewable Energy Agency reveal that substantially focusing on the development of renewable energy sources, especially wind and solar would have a massive impact on water withdrawals from energy generation (IRENA, 5). For example, the UK could see withdrawals decline by 50% and the US, Germany, and Australia could see a decline of 25% by focusing development on wind and solar energy (IRENA, 5).
 
-<!-- TODO(owner): image. Old file: /images/water-consumption-scopes.png (source: Li et al., "Making AI Less Thirsty").
+<!-- image. Old file: /images/water-consumption-scopes.png (source: Li et al., "Making AI Less Thirsty").
      Put it at src/assets/writing/water-consumption-scopes.png and replace this figure with:
      ![An example of data center's operational water usage: on-site scope-1 water usage for data center cooling (via cooling towers in the example), and off-site scope-2 water usage for electricity generation, from Making AI Less “Thirsty”](../../assets/writing/water-consumption-scopes.png)
      *Example of a data center's operational water usage* -->
-<figure class="image-placeholder">
+<!-- <figure class="image-placeholder">
   <div class="image-slot">image: example of a data center's operational water usage</div>
   <figcaption>Example of a data center's operational water usage</figcaption>
-</figure>
+</figure> -->
 
 Moving onto the less demanding avenue of data center water consumption, data centers directly using water for cooling (scope-1). Understanding the underlying infrastructure used to cool data centers is essential to understanding how they consume water. The main method is through “chillers” which cool air down and thus reduce air temperature (Li et al., 3). Other data centers have “cooling towers where external air travels across a wet media so the water evaporates. Fans expel the hot, wet air and the cooled water is recirculated” (Mytton). Essentially, water is either directly cooled to lower the ambient air temperature or it is evaporated to cool down the servers. Either of these methods result in better performance and a higher overall lifetime for the servers. Of these two main methods, evaporating the water uses more water directly, but cooling the ambient temperature still uses water through energy generation (scope-2).
 
@@ -38,14 +38,14 @@ Globally, the race for AI development is a major issue for various regions with 
 
 Bengaluru and Uruguay are only two of many examples of regional problems that can arise from data centers being built when water is already a scarce resource. Chile has recently turned its attention toward the race for AI, turning the city of Santiago into one of the larger hubs for data centers in Latin America. This comes during a period where Chile is facing an unprecedented drought, with more than half the country's 19 million people living in areas suffering from “severe water scarcity” (McGovern and Branford). As discussed previously, data centers would only serve to exacerbate this problem exponentially. Google already had a data center built in Santiago and had plans to build another which would be “authorized to extract 228 liters of water per second — more than 7 billion liters annually” (Urquieta et al.). This amount of water being taken from an already extremely stressed region would be detrimental to the local population. Not to mention the environmental consequences of continuing to take water out of local ecosystems. Activist groups in Santiago fought against these developments heavily, staging demonstrations against the new data center. This led Chile's environmental court to suspend the project until Google reassessed its environmental impact (Urquieta et al.). This shows the power that local citizens have to respond to problematic developments which can impact their communities. Policymakers must heed activists' calls and attempt to work with the local population and corporations to develop data centers in a more socially and environmentally responsible way.
 
-<!-- TODO(owner): image. Old file: /images/Chile-data-centers.jpg (no source given on the old page).
+<!-- Old file: /images/Chile-data-centers.jpg (no source given on the old page).
      Put it at src/assets/writing/chile-data-center.jpg and replace this figure with:
      ![Overhead view of a Google data center in Quilicura, Chile](../../assets/writing/chile-data-center.jpg)
      *The Google data center in Quilicura, Chile* -->
-<figure class="image-placeholder">
+<!-- <figure class="image-placeholder">
   <div class="image-slot">image: the google data center in quilicura, chile</div>
   <figcaption>The Google data center in Quilicura, Chile</figcaption>
-</figure>
+</figure> -->
 
 Proponents of AI often claim that AI's use cases regarding water conservation would counteract the resources required to cool data centers. There has been a growing body of research dedicated to better measuring and optimizing water consumption in a variety of applications. A recent literature review published in the Water Resources Management journal investigated 229 different studies related to applying AI to optimize water usage. The authors found that AI has a “valuable role” in assessing the water consumption in various areas. However, they concluded that, “Despite numerous advantages of AI applications in WC assessments, challenges associated with reproducibility, method standardization, data availability, data uncertainty, and data privacy were highlighted” (Morain et al., 3128). They also go on to note that finding the correct model to isolate water consumption is time consuming and resource intensive and changes based on the circumstances of the problem attempting to be solved. Thus, more research is required before the full benefits of AI relating to water consumption are realized and until that point the water consumed by data centers won't be offset by the new models being trained. While there is an ideal world where AI will soon be able to greatly assist with these sorts of problems, we are unfortunately not at that endpoint quite yet.
 
