@@ -25,3 +25,4 @@ All notable changes to this site are recorded here.
 - First project page: "Trip Planner" (/projects/trip-planner/), with marked spaces for the demo clip, contributions and takeaways.
 - Shared body-text styles for articles and project pages (src/styles/prose.css), adding tables, inline code, wide figures and video.
 - Home page: headshot added (optimized from src/assets/headshot.jpg).
+- Labels (section headings, categories, tags, metadata lines) now show text as written instead of forcing lowercase.
