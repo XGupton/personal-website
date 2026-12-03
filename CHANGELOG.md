@@ -21,6 +21,7 @@ All notable changes to this site are recorded here.
 - First article migrated: "Water Whales: AI Data Centers and Water Usage" (/writing/water-whales/), with a Works Cited list and marked spaces for its three images.
 - Article page template: date, read time, title, byline, body text styles, T-piece end mark and a link back to all writing.
 - About page (/about/): short bio, interests outside work, values and contact links; replaces the planned "beyond work" page in the navigation.
-- Project pages: projects are now Markdown files in src/content/projects/ with checked frontmatter, each with its own page (/projects/<name>/) showing facts, key takeaways, screenshots and write-up; /projects/ and the home page list them from there.
-- First project page: "Trip Planner" (/projects/trip-planner/), with marked spaces for screenshots, clips and learnings.
+- Project pages: projects are now Markdown files in src/content/projects/ with checked frontmatter, each with its own page (/projects/<name>/): a short description, one demo clip, contributions and key takeaways; /projects/ and the home page list them from there.
+- First project page: "Trip Planner" (/projects/trip-planner/), with marked spaces for the demo clip, contributions and takeaways.
 - Shared body-text styles for articles and project pages (src/styles/prose.css), adding tables, inline code, wide figures and video.
+- Home page: headshot added (optimized from src/assets/headshot.jpg).
