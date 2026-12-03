@@ -26,3 +26,4 @@ All notable changes to this site are recorded here.
 - Shared body-text styles for articles and project pages (src/styles/prose.css), adding tables, inline code, wide figures and video.
 - Home page: headshot added (optimized from src/assets/headshot.jpg).
 - Labels (section headings, categories, tags, metadata lines) now show text as written instead of forcing lowercase.
+- Second project page: "Company Management" (/projects/company-management/), with a marked space for its demo clip.
