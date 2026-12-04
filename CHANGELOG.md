@@ -29,3 +29,4 @@ All notable changes to this site are recorded here.
 - About page: photo added (cropped to landscape, from src/assets/about.jpg); résumé button fixed (it pointed at /about/resume.pdf).
 - Email: buttons and the footer link now copy the address to the clipboard instead of opening a mail app.
 - Second project page: "Company Management" (/projects/company-management/), with a marked space for its demo clip.
+- Project pages: the demo clip is optional; a project without one (Company Management) shows no demo area.

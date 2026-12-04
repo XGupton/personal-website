@@ -1,6 +1,6 @@
 ---
 // One project from src/content/projects/, at /projects/<file name>/.
-// Top to bottom: number and piece, title, summary, a line of facts, one demo clip,
+// Top to bottom: number and piece, title, summary, a line of facts, an optional demo clip,
 // then the Markdown body: the project in brief, my contributions, key takeaways.
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -62,14 +62,14 @@ const isVideo = media ? /\.(mp4|webm)$/i.test(media.src) : false;
     </header>
 
     <div class="prose">
-      <figure class="wide demo">
-        {media && isVideo && (
-          <video src={media.src} poster={media.poster} controls muted loop playsinline preload="metadata" aria-label={media.caption}></video>
-        )}
-        {media && !isVideo && <img src={media.src} alt={media.caption} loading="eager" />}
-        {!media && <div class="image-slot">demo clip goes here</div>}
-        {media && <figcaption>{media.caption}</figcaption>}
-      </figure>
+      {media && (
+        <figure class="wide demo">
+          {isVideo
+            ? <video src={media.src} poster={media.poster} controls muted loop playsinline preload="metadata" aria-label={media.caption}></video>
+            : <img src={media.src} alt={media.caption} loading="eager" />}
+          <figcaption>{media.caption}</figcaption>
+        </figure>
+      )}
 
       <Content />
       <p class="end-mark"><Tetromino piece={piece} cell={6} /></p>
@@ -154,8 +154,13 @@ const isVideo = media ? /\.(mp4|webm)$/i.test(media.src) : false;
     color: var(--muted);
   }
 
+  /* Space between the header and whatever comes first: the demo clip or the write-up. */
+  .prose {
+    margin-top: 28px;
+  }
+
   .demo {
-    margin-top: 24px;
+    margin-top: 0;
   }
 
   .demo img {
