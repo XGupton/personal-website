@@ -11,12 +11,6 @@ role: 'Software Engineer'
 team: 'Five students'
 context: 'Sprint-based Development, Semester Long Project'
 stack: ['Java', 'React', 'JUnit', 'Mockito', 'JaCoCo', 'PIT', 'EvoSuite']
-# TODO(owner): record a short demo (5–15 seconds): create a worker, assign them to a project
-# that was missing their qualification, then start the project. Save it as
-# public/projects/company-management/demo.mp4, then uncomment these lines:
-# media:
-#   src: '/projects/company-management/demo.mp4'
-#   caption: 'Creating a worker and assigning them to a project'
 order: 2
 ---
 

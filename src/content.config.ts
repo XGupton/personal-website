@@ -43,7 +43,7 @@ const projects = defineCollection({
     /**
      * The demo shown near the top of the project page: a short video (.mp4 or .webm,
      * recommended) or a GIF, in public/ and given by its path, e.g.
-     * '/projects/trip-planner/demo.mp4'. Leave it out to show an empty slot.
+     * '/projects/trip-planner/demo.mp4'. Leave it out for a project with no demo.
      */
     media: z
       .object({
